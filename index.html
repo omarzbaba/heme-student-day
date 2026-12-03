@@ -298,10 +298,16 @@ h1,h2,p,ul,ol{margin:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* planning dashboard link (added by dashboard_link_v7.py) */
+a.btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.dash{align-self:center;flex:none;background:transparent;border-color:#7C8BA8}
+.dash:hover{background:var(--panel)}
+@media (max-width:1499px){.brand span{display:none}}
+@media (max-width:720px){.brand{flex-wrap:wrap}}
 </style>
 <div class="app">
   <header class="top">
-    <div class="brand"><b>A student's Saturday</b><span>The hematopathology workshop, minute by minute</span></div>
+    <div class="brand"><b>A student's Saturday</b><span>The hematopathology workshop, minute by minute</span><a class="btn dash" data-dashboard-link href="https://claude.ai/artifact/UbRgWuW7agMoHJpJ66nous" target="_blank" rel="noopener noreferrer" aria-label="Planning dashboard, opens the planning workspace in a new tab" title="Opens the Heme Workshop Workspace in a new tab. For the planning team, by invitation.">Planning dashboard <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M6.5 3H4a1.5 1.5 0 0 0-1.5 1.5v7.5A1.5 1.5 0 0 0 4 13.5h7.5A1.5 1.5 0 0 0 13 12V9.5M9.5 2.5h4v4M13.5 2.5 7.5 8.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
     <div class="follow" role="group" aria-label="Team to follow"><span>Follow</span>
       <button type="button" class="tok" data-t="1" aria-label="Follow Team 1">T1</button>
       <button type="button" class="tok" data-t="2" aria-label="Follow Team 2">T2</button>
