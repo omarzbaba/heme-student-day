@@ -353,7 +353,7 @@ const STATIONS = [
     head: 'From the lab bench to the bedside',
     see: ['A hematology fellow tells you how each patient walked in.', 'The first labs the clinician orders, and why, and what the clinician asks of the pathologist.', 'What treatment looks like, and one report that joins it all.'],
     push: 'Initial labs and clinical results', note: 'The story plus the labs. What would the patient hear?' },
-  { n: 5, short: 'The lab', name: 'The lab tour: hematology workflow', lead: 'OZB and the core lab team', withWho: 'with the core lab team', section: 'Lab',
+  { n: 5, short: 'The lab', name: 'The lab tour: hematology workflow', lead: 'Dr. Baba and the core lab team', withWho: 'with the core lab team', section: 'Lab',
     head: 'Follow a tube through the lab',
     see: ['A short film of the lab, section by section.', 'A walk from the inlet to the stockyard.', 'The hematology bench: the CBC line, how a smear is made and stained, CellaVision.', 'Thick and thin films, as in the malaria case.'],
     push: 'Specimen checks and lab notes for all five cases', note: 'Follow the specimen. Thick and thin films show what the analyzer cannot count.' }
@@ -403,7 +403,7 @@ const SCORES = { huddle: [430, 470, 450, 490, 440], jeopardy: [300, 400, 400, 50
 /* The day. min = minutes after 8:30 (for the timeline marker). */
 const SCENES = [
   { id: 'cover', kind: 'cover', min: 0, clock: '8:12', img: 'cover', kicker: 'Before 8:30', head: 'A Saturday on the heme service, through one student\'s eyes',
-    bullets: ['Follow Maya, a first-year student, from the front door to her certificate.', 'On the right is her phone: the companion app, minute by minute.', 'Tap inside the phone. Pick a team to follow. Press Play, or use the arrow keys.'], together: 'Not here yet', feats: [] },
+    bullets: ['Follow Maya, a medical student, from the front door to her certificate.', 'On the right is her phone: the companion app, minute by minute.', 'Tap inside the phone. Pick a team to follow. Press Play, or use the arrow keys.'], together: 'Not here yet', feats: [] },
   { id: 'doors', kind: 'plain', min: 0, clock: '8:31', img: 'doors', kicker: '8:30 · Doors open', head: 'A badge, a scan, and you are in',
     bullets: ['Your badge has a QR code on the back.', 'Scan it and your own dashboard opens.', 'Coffee and breakfast are out. Bags go in storage.'], together: 'Arriving', feats: ['QR check-in', 'Personal dashboard'] },
   { id: 'survey', kind: 'plain', min: 10, clock: '8:40', img: 'survey', kicker: '8:40 · Before anything is taught', head: 'A short survey with your coffee',
@@ -643,7 +643,7 @@ function askBody() {
 }
 function meBody(st) {
   const wrap = st.scene >= IDX.wrap, team = st.scene >= IDX.teams ? `Team ${st.team}` : 'Team assigned at 9:15';
-  return `<div class="idc"><div><div class="lbl" style="color:#fff;opacity:.8">Student</div><div class="h">Maya R.</div><div class="sm" style="opacity:.9">First-year. ${team}</div></div>${codeSVG()}</div>
+  return `<div class="idc"><div><div class="lbl" style="color:#fff;opacity:.8">Student</div><div class="h">Maya R.</div><div class="sm" style="opacity:.9">${team}</div></div>${codeSVG()}</div>
     <div class="lbl">Surveys</div>
     <div class="li"><span>Before the day</span><span class="${st.scene > IDX.survey ? 'st-ok' : 'st-wait'}">${st.scene > IDX.survey ? 'Done' : 'At 8:40'}</span></div>
     <div class="li"><span>After the day</span><span class="st-wait">${wrap ? 'Open now' : 'At 2:20'}</span></div>
