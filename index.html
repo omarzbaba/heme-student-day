@@ -421,8 +421,8 @@ const SCENES = [
   { id: 'slot1', kind: 'slot', slot: 0, min: 50, clock: '9:22', feats: ['Live countdown', 'Results pushed at each station', 'Case log', 'Team notes', 'Report builder'] },
   { id: 'slot2', kind: 'slot', slot: 1, min: 80, clock: '9:53', feats: ['Live countdown', 'Results pushed at each station', 'Case log', 'Report builder'] },
   { id: 'slot3', kind: 'slot', slot: 2, min: 110, clock: '10:24', feats: ['Live countdown', 'Results pushed at each station', 'Case log', 'Report builder'] },
-  { id: 'break', kind: 'plain', min: 140, clock: '10:52', img: 'break', tab: 'ask', kicker: '10:50 · Break', head: 'Twenty minutes, three pieces in',
-    bullets: ['Coffee, and a look at what your team has so far.', 'Ask the faculty anything in the app.', 'Two stations to go.'], together: 'Break, everyone together', feats: ['Ask the faculty', 'References'] },
+  { id: 'break', kind: 'plain', min: 140, clock: '10:52', img: 'break', tab: 'report', kicker: '10:50 · Break', head: 'Twenty minutes, three pieces in',
+    bullets: ['Coffee and a bathroom break.', 'A look at what your team has so far.', 'Two stations to go.'], together: 'Break, everyone together', feats: ['Report builder'] },
   { id: 'slot4', kind: 'slot', slot: 3, min: 160, clock: '11:13', feats: ['Live countdown', 'Results pushed at each station', 'Case log', 'Report builder'] },
   { id: 'slot5', kind: 'slot', slot: 4, min: 190, clock: '11:44', feats: ['Live countdown', 'Results pushed at each station', 'Case log', 'Report builder'] },
   { id: 'assembly', kind: 'plain', min: 220, clock: '12:14', img: 'assembly', tab: 'report', kicker: '12:10 · Working lunch', head: 'Five cases to wrap up, over lunch',
@@ -580,7 +580,7 @@ function todayBody(st, sc) {
   if (sc.id === 'break') return `<div class="now" style="--k:var(--pi)"><div class="lbl">Break, back at 11:10</div><div><div class="h">Three of five stations done</div></div><div class="cd"><span id="cd">--:--</span><small>left</small></div></div>
     ${routeStrip(st)}
     <div class="card"><div class="lbl">Your team so far</div><b>15 of 25 pieces logged</b><div class="prog" style="margin-top:.5em"><i style="width:60%"></i></div></div>
-    <button class="pbtn" data-act="tab:ask">Ask the faculty</button><button class="pbtn ghost" data-act="tab:report">See the reports so far</button>`;
+    <button class="pbtn" data-act="tab:report">See the reports so far</button><p class="xs mut">Coffee and a bathroom break.</p>`;
   if (sc.id === 'assembly') return `<div class="now" style="--k:var(--pi)"><div class="lbl">Working lunch, until 1:10</div><div><div class="h">Wrap up your five cases</div></div><div class="cd"><span id="cd">--:--</span><small>left</small></div></div>
     ${CASES.map((c, i) => `<button type="button" class="tapcard in" style="--i:${i}" data-act="rep:${c.n}">${sq(c.n)}<span class="grow"><b class="sm">Case ${c.n}</b><span class="sm mut" style="display:block">5 of 5 pieces. Impression ${i < 2 ? 'written' : 'in progress'}.</span></span></button>`).join('')}
     <div class="card sm">Facilitators and moderators are circulating. Wave one over if your team is stuck.</div><p class="xs mut">Midway, at 12:40, the app assigns the case you will present.</p>`;
